@@ -1,0 +1,264 @@
+# Polish translations for GlowSync package
+# Polskie tłumaczenia dla pakietu GlowSync.
+# Copyright (C) 2026 THE GlowSync'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the GlowSync package.
+# Automatically generated, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: GlowSync 0.1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-08-23 23:20+0200\n"
+"PO-Revision-Date: 2026-08-24 01:20+0200\n"
+"Last-Translator: Rafał Widło <rafal.widlo@gmail.com>\n"
+"Language-Team: none\n"
+"Language: pl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 "
+"|| n%100>=20) ? 1 : 2);\n"
+
+#: glowsync/gui.py:33
+msgid "Dominant color"
+msgstr "Dominujący kolor"
+
+#: glowsync/gui.py:34
+msgid "Screen average"
+msgstr "Średnia ekranu"
+
+#: glowsync/gui.py:35
+msgid "Vivid"
+msgstr "Żywe kolory"
+
+#: glowsync/gui.py:36
+msgid "Soft pulse"
+msgstr "Delikatne pulsowanie"
+
+#: glowsync/gui.py:37
+msgid "Rainbow"
+msgstr "Tęcza"
+
+#: glowsync/gui.py:38
+msgid "Solid color"
+msgstr "Stały kolor"
+
+#: glowsync/gui.py:41
+msgid "Follows the strongest color on screen."
+msgstr "Podąża za najsilniejszym kolorem na ekranie."
+
+#: glowsync/gui.py:42
+msgid "Blends the whole screen into one calm color."
+msgstr "Łączy kolory całego ekranu w jeden spokojny odcień."
+
+#: glowsync/gui.py:43
+msgid "Boosts saturation for richer, more expressive colors."
+msgstr "Zwiększa nasycenie dla bogatszych, bardziej wyrazistych kolorów."
+
+#: glowsync/gui.py:44
+msgid "Gently breathes while following the screen color."
+msgstr "Delikatnie oddycha, podążając za kolorem ekranu."
+
+#: glowsync/gui.py:45
+msgid "Cycles through the color spectrum."
+msgstr "Przechodzi przez spektrum kolorów."
+
+#: glowsync/gui.py:46
+msgid "Keeps all devices on your chosen color."
+msgstr "Utrzymuje wszystkie urządzenia na wybranym kolorze."
+
+#: glowsync/gui.py:137 glowsync/gui.py:173 glowsync/gui.py:649
+msgid "GlowSync"
+msgstr "GlowSync"
+
+#: glowsync/gui.py:177
+msgid "About GlowSync"
+msgstr "O aplikacji GlowSync"
+
+#: glowsync/gui.py:181
+msgid "Main menu"
+msgstr "Menu główne"
+
+#: glowsync/gui.py:185
+msgid "Ready"
+msgstr "Gotowe"
+
+#: glowsync/gui.py:192
+msgid "Retry"
+msgstr "Ponów"
+
+#: glowsync/gui.py:210
+msgid "OpenRGB Companion"
+msgstr "Towarzysz OpenRGB"
+
+#: glowsync/gui.py:214
+msgid "Let your screen set the mood."
+msgstr "Niech ekran nada Twojemu komputerowi nastrój."
+
+#: glowsync/gui.py:218
+msgid ""
+"GlowSync turns your screen colors into soft, living light around your "
+"computer."
+msgstr ""
+"GlowSync zamienia kolory Twojego ekranu w delikatne, żywe światło wokół "
+"Twojego komputera."
+
+#: glowsync/gui.py:259 glowsync/gui.py:500
+msgid "Start GlowSync"
+msgstr "Uruchom GlowSync"
+
+#: glowsync/gui.py:266
+msgid "Start syncing your lights with the screen"
+msgstr "Zsynchronizuj światła z ekranem"
+
+#: glowsync/gui.py:295
+msgid "Current light color"
+msgstr "Aktualny kolor światła"
+
+#: glowsync/gui.py:317
+msgid "Light recipe"
+msgstr "Ustawienia światła"
+
+#: glowsync/gui.py:318
+msgid "Choose how screen color becomes light."
+msgstr "Wybierz, jak kolor ekranu ma zmieniać się w światło."
+
+#: glowsync/gui.py:320
+msgid "Effect"
+msgstr "Efekt"
+
+#: glowsync/gui.py:330
+msgid "Color"
+msgstr "Kolor"
+
+#: glowsync/gui.py:337
+msgid "Output"
+msgstr "Wyjście"
+
+#: glowsync/gui.py:337
+msgid "Keep the light comfortable and responsive."
+msgstr "Zadbaj o komfortową i responsywną pracę światła."
+
+#: glowsync/gui.py:342
+msgid "Maximum LED intensity"
+msgstr "Maksymalna intensywność diod LED"
+
+#: glowsync/gui.py:343
+msgid "Brightness"
+msgstr "Jasność"
+
+#: glowsync/gui.py:349
+msgid "Update interval"
+msgstr "Interwał aktualizacji"
+
+#: glowsync/gui.py:350
+msgid "Seconds between screen samples"
+msgstr "Liczba sekund między próbkami ekranu"
+
+#: glowsync/gui.py:354
+msgid "Smooth transitions"
+msgstr "Płynne zmiany"
+
+#: glowsync/gui.py:355
+msgid "Large color jumps fade gently instead of flashing"
+msgstr "Duże zmiany koloru płynnie wygaszają się zamiast migać"
+
+#: glowsync/gui.py:361
+msgid "OpenRGB connection"
+msgstr "Połączenie z OpenRGB"
+
+#: glowsync/gui.py:361
+msgid "The local SDK server usually uses port 6742."
+msgstr "Lokalny serwer SDK zwykle używa portu 6742."
+
+#: glowsync/gui.py:365 glowsync/gui.py:366
+msgid "Host"
+msgstr "Host"
+
+#: glowsync/gui.py:366
+msgid "SDK server address"
+msgstr "Adres serwera SDK"
+
+#: glowsync/gui.py:372
+msgid "Port"
+msgstr "Port"
+
+#: glowsync/gui.py:373
+msgid "SDK server port"
+msgstr "Port serwera SDK"
+
+#: glowsync/gui.py:376
+msgid "Start OpenRGB and enable its SDK server before starting."
+msgstr "Uruchom OpenRGB i włącz jego serwer SDK przed startem."
+
+#: glowsync/gui.py:494
+msgid "Stop GlowSync"
+msgstr "Zatrzymaj GlowSync"
+
+#: glowsync/gui.py:519
+msgid "Connecting to OpenRGB…"
+msgstr "Łączenie z OpenRGB…"
+
+#: glowsync/gui.py:521
+msgid "Requesting screen permission…"
+msgstr "Prośba o dostęp do ekranu…"
+
+#: glowsync/gui.py:525
+#, python-format
+msgid "Live on %d device"
+msgid_plural "Live on %d devices"
+msgstr[0] "Aktywne na %d urządzeniu"
+msgstr[1] "Aktywne na %d urządzeniach"
+msgstr[2] "Aktywne na %d urządzeniach"
+
+#: glowsync/gui.py:528
+#, python-format
+msgid "%d device"
+msgid_plural "%d devices"
+msgstr[0] "%d urządzenie"
+msgstr[1] "%d urządzenia"
+msgstr[2] "%d urządzeń"
+
+#: glowsync/gui.py:533
+msgid "Stopped"
+msgstr "Zatrzymano"
+
+#: glowsync/gui.py:539
+#, python-format
+msgid "Could not reach the OpenRGB SDK server at %(host)s:%(port)s."
+msgstr ""
+"Nie można połączyć się z serwerem SDK OpenRGB pod adresem %(host)s:%(port)s."
+
+#: glowsync/gui.py:540
+msgid "Make sure OpenRGB is running and its SDK server is enabled."
+msgstr "Upewnij się, że OpenRGB jest uruchomione i ma włączony serwer SDK."
+
+#: glowsync/gui.py:542
+msgid "Connection failed"
+msgstr "Brak połączenia"
+
+#: glowsync/gui.py:544
+#, python-format
+msgid "Screen capture failed: %(reason)s"
+msgstr "Przechwytywanie ekranu nie powiodło się: %(reason)s"
+
+#: glowsync/gui.py:545
+msgid "Capture failed"
+msgstr "Błąd przechwytywania"
+
+#: glowsync/gui.py:547
+#, python-format
+msgid "Error: %(detail)s"
+msgstr "Błąd: %(detail)s"
+
+#: glowsync/gui.py:548
+msgid "Error"
+msgstr "Błąd"
+
+#: glowsync/gui.py:655
+msgid "Screen-reactive lighting for OpenRGB"
+msgstr "Oświetlenie reagujące na ekran dla OpenRGB"
+
+#: glowsync/gui.py:656
+msgid "GitHub"
+msgstr "GitHub"

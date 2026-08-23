@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "glowsync"
+version = "0.1.0"
+description = "GTK4 screen-reactive RGB lighting for OpenRGB"
+authors = [{name = "Rafał Widło", email = "rafal.widlo@gmail.com"}]
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+
+dependencies = [
+    "openrgb-python",
+    "mss",
+    "numpy",
+    "Pillow",
+    "dbus-python",
+    "PyGObject",
+    "pycairo",
+    "opencv-python",
+]
+
+[project.scripts]
+glowsync = "glowsync.gui:main"
+glowsync-cli = "glowsync.cli:main"
+
+[tool.setuptools]
+packages = ["glowsync"]
+
+[tool.setuptools.package-data]
+glowsync = ["locale/*/LC_MESSAGES/*.mo"]
+
+[tool.pytest.ini_options]
+filterwarnings = [
+    # PyGObject's own module loader registers a deprecated GLib shim while
+    # importing gi.repository.GLib on newer CPythons; nothing in GlowSync
+    # calls it, so keep test output clean.
+    "ignore:GLib.unix_signal_add_full is deprecated:DeprecationWarning",
+]
