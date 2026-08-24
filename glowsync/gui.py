@@ -460,7 +460,11 @@ class GlowWindow(Adw.ApplicationWindow):
         description = EFFECT_DESCRIPTIONS[effect]
         self._effect.set_subtitle(description)
         self._effect_description.set_label(description)
-        self._refresh_preview()
+        # While running the controller owns the preview color; painting a
+        # demo-frame sample here would show a stale fake color until the
+        # next capture tick.
+        if not self._controller.running:
+            self._refresh_preview()
         self._update_ticker()
         self._save_settings()
         if self._controller.running:
@@ -477,13 +481,16 @@ class GlowWindow(Adw.ApplicationWindow):
             return
         self._banner.set_revealed(False)
         effect, interval, brightness, solid, smooth = self._settings()
-        self._start_ui()
+        # Start the controller first: _start_ui() re-evaluates the preview
+        # ticker, which must see the runtime as already live, or the demo
+        # animation keeps painting over real device colors while running.
         self._controller.start(
             effect, interval, brightness, solid,
             self._host.get_text().strip() or "127.0.0.1",
             round(self._port.get_value()),
             smooth=smooth,
         )
+        self._start_ui()
 
     def _on_banner_retry(self, *_args: Any) -> None:
         self._banner.set_revealed(False)
