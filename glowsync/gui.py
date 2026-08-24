@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import math
+import os
 import sys
 from pathlib import Path
 from typing import Any
@@ -23,6 +24,7 @@ from .controller import GlowController
 from .i18n import _, ngettext
 
 APP_VERSION = "0.1.0"
+DEBUG = bool(os.environ.get("GLOWSYNC_DEBUG"))
 DEVELOPER = "Rafał Widło"
 WEBSITE_URL = "https://septicwolf818.pl"
 GITHUB_URL = "https://github.com/septicwolf818"
@@ -140,6 +142,9 @@ class GlowWindow(Adw.ApplicationWindow):
         self._current_color: effects.Color = (30, 36, 52)
         self._pending_color: effects.Color | None = None
         self._color_source_id = 0
+        self._queued_total = 0
+        self._flushed_total = 0
+        self._last_flush_time = 0.0
         self._preview_phase = 0.1
         self._tick_source_id = 0
         self._device_count = 0
@@ -573,13 +578,36 @@ class GlowWindow(Adw.ApplicationWindow):
     def _queue_color(self, color: effects.Color) -> None:
         self._pending_color = color
         if self._color_source_id == 0:
-            self._color_source_id = GLib.idle_add(self._flush_color)
+            # Above GDK's paint priority (120): on a busy Wayland desktop,
+            # default-priority idles can be postponed almost indefinitely,
+            # which coalesces most live color updates into nothing.
+            self._color_source_id = GLib.idle_add(
+                self._flush_color, priority=GLib.PRIORITY_HIGH_IDLE
+            )
+        self._queued_total += 1
 
     def _flush_color(self) -> bool:
         color = self._pending_color
         self._pending_color = None
         self._color_source_id = 0
         if color is not None:
+            self._flushed_total += 1
+            now = GLib.get_monotonic_time() / 1e6
+            if DEBUG:
+                print(
+                    "[glowsync] flush #%d queued=%d gap=%.3fs color=#%02X%02X%02X"
+                    % (
+                        self._flushed_total,
+                        self._queued_total,
+                        now - self._last_flush_time,
+                        color[0],
+                        color[1],
+                        color[2],
+                    ),
+                    file=sys.stderr,
+                    flush=True,
+                )
+            self._last_flush_time = now
             self._set_color(color)
         return GLib.SOURCE_REMOVE
 
