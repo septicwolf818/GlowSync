@@ -284,6 +284,73 @@ def dominant_color_bgr(
     b, g, r = (int(c) for c in dominant)
     return b, g, r
 
+
+def accent_color_bgr(
+    img: np.ndarray,
+    k: int = 5,
+    downsample: int = 16,
+    min_intensity: int = 30,
+    min_fraction: float = 0.002,
+    min_chroma: float = 0.0,
+) -> Tuple[int, int, int]:
+    """
+    Return the BGR of the color that stands out most on screen.
+
+    Clusters the frame like ``dominant_color_bgr``, treats the most
+    populous cluster as the background, then scores every remaining
+    cluster by its distance from that background weighted by its share
+    of pixels. A small saturated element (a red icon on a dark desktop)
+    wins over the dominant but unremarkable background color.
+
+    Args are the same as in ``dominant_color_bgr`` plus ``min_fraction``
+    (the minimum share of the screen a cluster must cover to count as an
+    accent; filters single-pixel compression noise) and ``min_chroma``
+    (the minimum ``(max - min) / 255`` channel spread a cluster needs;
+    values above zero reject clusters too close to grayscale, so a big
+    bright window can no longer outscore a small truly colorful one).
+
+    Returns:
+        Tuple of (B, G, R).
+    """
+    if downsample > 1:
+        img = img[::downsample, ::downsample]
+
+    pixels = img.reshape(-1, 3).astype(np.float32)
+    k = max(1, min(k, len(pixels)))
+    criteria = (cv2.TERM_CRITERIA_EPS + cv2.TERM_CRITERIA_MAX_ITER, 20, 1.0)
+    _, labels, centers = cv2.kmeans(
+        pixels, k, None, criteria, 10, cv2.KMEANS_RANDOM_CENTERS  # type: ignore[call-overload]
+    )
+
+    counts = np.bincount(labels.flatten(), minlength=k)
+    total = int(counts.sum())
+    order = np.argsort(counts)[::-1]
+    background = centers[order[0]]
+
+    best: Tuple[int, int, int] | None = None
+    best_score = -1.0
+    for idx in order[1:]:
+        center = centers[idx]
+        fraction = int(counts[idx]) / total
+        if center.sum() < min_intensity or fraction < min_fraction:
+            continue
+        if min_chroma > 0 and (float(center.max()) - float(center.min())) / 255.0 < min_chroma:
+            continue
+        distance = float(np.linalg.norm(center - background))
+        score = distance * (fraction ** 0.5)
+        if score > best_score:
+            best_score = score
+            best = (int(center[0]), int(center[1]), int(center[2]))
+
+    if best is not None:
+        return best
+
+    # Nothing stands out (uniform or nearly black screen): follow the
+    # background itself while it is lit, otherwise the brightest cluster,
+    # so the LEDs do not jump to pure black noise.
+    chosen = background if background.sum() >= min_intensity else centers[int(np.argmax(centers.sum(axis=1)))]
+    return int(chosen[0]), int(chosen[1]), int(chosen[2])
+
 # -----------------------------
 # OpenRGB writer
 # -----------------------------

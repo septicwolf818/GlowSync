@@ -77,6 +77,65 @@ def test_run_loop_gradual(monkeypatch):
     assert len(recorded) > 1
 
 
+def test_accent_color_finds_standing_out_element():
+    # dark desktop with one red element: accent must be red, not black
+    frame = np.zeros((80, 80, 3), dtype=np.uint8)
+    frame[20:60, 20:60] = (0, 0, 255)  # pure red in BGR
+
+    blue, green, red = latest.accent_color_bgr(frame)
+    assert red > 200
+    assert blue < 60
+    assert green < 60
+
+
+def test_accent_color_prefers_saturated_over_bright_background():
+    # bright gray desktop with a small vivid green element
+    frame = np.full((80, 80, 3), 120, dtype=np.uint8)
+    frame[30:45, 30:45] = (80, 255, 20)  # green in BGR
+
+    blue, green, red = latest.accent_color_bgr(frame)
+    assert green > 180
+    assert abs(green - red) > 60
+
+
+def test_colorful_accent_ignores_grayscale_elements():
+    # gray desktop, big bright white panel, small red icon: without the
+    # chroma gate the white panel outscores the icon; with it, red wins.
+    frame = np.full((160, 160, 3), 120, dtype=np.uint8)
+    frame[16:144, 16:112] = (235, 235, 235)   # white panel, ~30% of screen
+    frame[64:96, 128:152] = (0, 0, 220)       # red icon, ~3% of screen
+
+    plain = latest.accent_color_bgr(frame)
+    colorful = latest.accent_color_bgr(frame, min_chroma=0.16)
+
+    blue, green, red = plain
+    assert min(blue, green, red) > 140        # plain follows the white panel
+    blue, green, red = colorful
+    assert red > 150 and max(blue, green) < 90  # colorful stays red
+
+
+def test_colorful_accent_falls_back_on_grayscale_screen():
+    frame = np.full((64, 64, 3), 200, dtype=np.uint8)
+
+    result = latest.accent_color_bgr(frame, min_chroma=0.16)
+
+    assert all(abs(channel - 200) <= 25 for channel in result)
+
+
+def test_accent_color_uniform_screen_follows_background():
+    frame = np.full((64, 64, 3), 70, dtype=np.uint8)
+
+    result = latest.accent_color_bgr(frame)
+    assert all(abs(channel - 70) <= 12 for channel in result)
+
+
+def test_accent_color_dark_screen_stays_dim():
+    frame = np.full((64, 64, 3), 6, dtype=np.uint8)
+
+    result = latest.accent_color_bgr(frame)
+    assert max(result) <= 40
+
+
 def test_smooth_mode_engages_mid_run(monkeypatch):
     """Smooth toggled while running must ramp later target changes instead of jumping."""
     import numpy as np

@@ -10,6 +10,16 @@ import numpy as np
 
 Color = tuple[int, int, int]
 
+# Accent effect keeps LED brightness inside this HSV-value band so a
+# blinding white element or a near-invisible dark one both land on a
+# pleasant, visible level.
+ACCENT_VALUE_RANGE = (0.2, 0.8)
+
+# "Colorful accent" ignores clusters whose channel spread (max - min)
+# stays below this fraction of full scale, so near-grayscale elements
+# never win the accent - only genuinely colored ones do.
+ACCENT_MIN_CHROMA = 0.16
+
 
 def _clamp(value: float) -> int:
     return max(0, min(255, int(round(value))))
@@ -19,6 +29,19 @@ def apply_brightness(color: Color, brightness: float) -> Color:
     """Scale an RGB color by a 0..1 brightness value."""
     brightness = max(0.0, min(1.0, brightness))
     return tuple(_clamp(channel * brightness) for channel in color)  # type: ignore[return-value]
+
+
+def clamp_value(color: Color, bounds: tuple[float, float] = ACCENT_VALUE_RANGE) -> Color:
+    """Keep a color's HSV value (perceived brightness) inside ``bounds``.
+
+    Hue and saturation are preserved, so the accent keeps its identity;
+    only how intensely the LEDs show it is normalized.
+    """
+    low, high = bounds
+    red, green, blue = (channel / 255 for channel in color)
+    hue, saturation, value = colorsys.rgb_to_hsv(red, green, blue)
+    red, green, blue = colorsys.hsv_to_rgb(hue, saturation, min(high, max(low, value)))
+    return (_clamp(red * 255), _clamp(green * 255), _clamp(blue * 255))
 
 
 def rainbow_color(phase: float) -> Color:
@@ -41,12 +64,26 @@ def effect_color(
     phase: float = 0.0,
     solid_color: Color = (255, 80, 20),
     dominant: Callable[..., tuple[int, int, int]] | None = None,
+    accent: Callable[..., tuple[int, int, int]] | None = None,
 ) -> Color:
     """Compute the next RGB value for a named effect."""
     if effect == "Solid":
         return solid_color
     if effect == "Rainbow":
         return rainbow_color(phase)
+
+    if accent is None:
+        from .capture import accent_color_bgr
+
+        accent = accent_color_bgr
+
+    if effect == "Accent":
+        blue, green, red = accent(frame_bgr)
+        return clamp_value((_clamp(red), _clamp(green), _clamp(blue)))
+
+    if effect == "Colorful accent":
+        blue, green, red = accent(frame_bgr, min_chroma=ACCENT_MIN_CHROMA)
+        return clamp_value((_clamp(red), _clamp(green), _clamp(blue)))
 
     if dominant is None:
         from .capture import dominant_color_bgr

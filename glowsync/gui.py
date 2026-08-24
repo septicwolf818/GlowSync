@@ -30,9 +30,11 @@ WEBSITE_URL = "https://septicwolf818.pl"
 GITHUB_URL = "https://github.com/septicwolf818"
 
 
-EFFECTS = ("Dominant", "Average", "Vivid", "Pulse", "Rainbow", "Solid")
+EFFECTS = ("Dominant", "Accent", "Colorful accent", "Average", "Vivid", "Pulse", "Rainbow", "Solid")
 EFFECT_LABELS = {
     "Dominant": _("Dominant color"),
+    "Accent": _("Accent color"),
+    "Colorful accent": _("Colorful accent"),
     "Average": _("Screen average"),
     "Vivid": _("Vivid"),
     "Pulse": _("Soft pulse"),
@@ -41,6 +43,8 @@ EFFECT_LABELS = {
 }
 EFFECT_DESCRIPTIONS = {
     "Dominant": _("Follows the strongest color on screen."),
+    "Accent": _("Follows the one color that stands out from the screen."),
+    "Colorful accent": _("Like Accent, but only true colors - whites and grays are ignored."),
     "Average": _("Blends the whole screen into one calm color."),
     "Vivid": _("Boosts saturation for richer, more expressive colors."),
     "Pulse": _("Gently breathes while following the screen color."),
@@ -54,6 +58,8 @@ PREVIEW_CYCLE_S = {"Pulse": 10.0, "Rainbow": 7.0}
 # Characteristic color stops for each effect's picker icon (top → bottom).
 EFFECT_ICON_STOPS = {
     "Dominant": ((0.0, "#E01B24"), (1.0, "#3A3844")),
+    "Accent": ((0.0, "#33D17A"), (1.0, "#111217")),
+    "Colorful accent": ((0.0, "#DC8ADD"), (1.0, "#111217")),
     "Average": ((0.0, "#F5C211"), (1.0, "#9141AC")),
     "Vivid": ((0.0, "#FF00A0"), (1.0, "#00E0FF")),
     "Pulse": ((0.0, "#FF7800"), (1.0, "#C64600")),

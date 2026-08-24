@@ -22,6 +22,12 @@ msgstr ""
 msgid "Dominant color"
 msgstr ""
 
+msgid "Accent color"
+msgstr ""
+
+msgid "Colorful accent"
+msgstr ""
+
 #: glowsync/gui.py:34
 msgid "Screen average"
 msgstr ""
@@ -44,6 +50,12 @@ msgstr ""
 
 #: glowsync/gui.py:41
 msgid "Follows the strongest color on screen."
+msgstr ""
+
+msgid "Follows the one color that stands out from the screen."
+msgstr ""
+
+msgid "Like Accent, but only true colors - whites and grays are ignored."
 msgstr ""
 
 #: glowsync/gui.py:42
