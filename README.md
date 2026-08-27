@@ -18,8 +18,8 @@ it, issues and pull requests are welcome.
 - Native GTK4 / libadwaita interface that adapts from narrow to wide windows
 - Screen capture through the freedesktop screen-sharing portal and PipeWire -
   no root, no X11 hacks
-- Six light recipes: dominant color, screen average, vivid, soft pulse,
-  rainbow and solid color
+- Eight light recipes: dominant color, accent, colorful accent, screen
+  average, vivid dominant, soft pulse, rainbow cycle and solid color
 - Smooth transitions mode: large color changes fade gently instead of flashing
 - Brightness, update interval and per-device connection settings
 - Settings are remembered between sessions
